@@ -40,3 +40,20 @@ updates:
     interval: daily
   cooldown:
     default-days: 1
+# NATS 2.14 Release Branch
+- package-ecosystem: docker
+  directory: /helm/charts/nats
+  target-branch: release/nats-2.14
+  schedule:
+    interval: daily
+  cooldown:
+    default-days: 1
+  ignore:
+  - dependency-name: nats
+    update-types:
+    - version-update:semver-major
+    - version-update:semver-minor
+  groups:
+    sidecars:
+      patterns:
+      - "natsio/*"
