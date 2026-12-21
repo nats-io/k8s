@@ -34,8 +34,10 @@ jobs:
         run: |-
           npm install -g semver
 
+      # fetch-metadata reads the directory from the PR's branch name, and for a
+      # PR into a branch other than main, Dependabot adds that branch to the name.
       - name: Setup Go
-        if: ${{ steps.dependabot-metadata.outputs.directory == '/helm/charts/nats' }}
+        if: ${{ steps.dependabot-metadata.outputs.directory == '/helm/charts/nats' || steps.dependabot-metadata.outputs.directory == format('/helm/charts/nats/{0}', steps.dependabot-metadata.outputs.target-branch) }}
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: helm/charts/nats/test/go.mod
@@ -75,7 +77,9 @@ jobs:
           for i in $(seq 0 "$(("$(echo "$config" | jq length) - 1"))"); do
             directory="$(echo "$config" | jq -r ".[$i].directory")"
             dependencyName="$(echo "$config" | jq -r ".[$i].dependencyName")"
-            match="$(echo "$deps" | jq ".[] | select(.directory == \"/$directory\" and .dependencyName == \"$dependencyName\")")"
+            # In a PR into a release branch, the directory ends with that branch name
+            match="$(echo "$deps" | jq --arg dir "/$directory" --arg name "$dependencyName" \
+              '.[] | select(.dependencyName == $name and (.directory == $dir or .directory == $dir + "/" + .targetBranch))')"
             if [ -z "$match" ]; then
               continue
             fi
