@@ -5,7 +5,7 @@ go 1.27.0
 require (
 	github.com/ghodss/yaml v1.0.0
 	github.com/gruntwork-io/terratest v1.0.1
-	github.com/nats-io/nats-server/v2 v2.15.4
+	github.com/nats-io/nats-server/v2 v2.14.7
 	github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring v0.96.0
 	github.com/stretchr/testify v1.12.1
 	k8s.io/api v0.38.0
