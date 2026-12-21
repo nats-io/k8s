@@ -5,7 +5,11 @@ on:
   push:
     branches:
       - main
-      - release/nats-1.3
+      - release/**
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   release:
@@ -34,5 +38,6 @@ jobs:
         with:
           charts_dir: helm/charts
           config: helm/cr.yaml
+          mark_as_latest: ${{ github.ref_name == 'main' }}
         env:
           CR_TOKEN: "${{ secrets.GITHUB_TOKEN }}"

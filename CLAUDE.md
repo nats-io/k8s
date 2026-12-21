@@ -125,7 +125,7 @@ In `config.merge`:
 |---|---|---|
 | `test.yaml` | PR touching `helm/charts/**` | ct lint, nindent check, ct install on microk8s (K8s 1.35-1.36) |
 | `nats-helm.yaml` | PR touching `helm/charts/nats/**` | Go tests (`go test` in `helm/charts/nats/test`) |
-| `release.yaml` | Push to `main` | chart-releaser publishes to gh-pages |
+| `release.yaml` | Push to `main` or `release/**` | chart-releaser publishes to gh-pages; only releases from `main` are marked Latest on GitHub |
 | `bump.yaml` | Dependabot PRs | Auto-bumps Chart.yaml version/appVersion, downloads NACK CRDs |
 | `claude.yml` | Issues/PR comments | Claude Code review |
 
