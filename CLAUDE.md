@@ -15,7 +15,7 @@ ct lint --all --chart-dirs helm/charts \
 ```sh
 cd helm/charts/nats/test && go test
 ```
-Tests use **terratest** with `helm.RenderTemplate` to render templates locally and assert against expected K8s resources. Tests parse rendered NATS config using `nats-server/v2/conf`. Go 1.24+.
+Tests use **terratest** with `helm.RenderTemplate` to render templates locally and assert against expected K8s resources. Tests parse rendered NATS config using `nats-server/v2/conf`. Go 1.27+.
 
 ### Install tests with chart-testing
 ```sh
