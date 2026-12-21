@@ -1003,6 +1003,26 @@ entries:
     - https://github.com/nats-io/k8s/releases/download/nats-2.15.0/nats-2.15.0.tgz
     version: 2.15.0
   - apiVersion: v2
+    appVersion: 2.14.10
+    created: "2026-12-21T19:29:38.745593576Z"
+    description: A Helm chart for the NATS.io High Speed Cloud Native Distributed
+      Communications Technology.
+    digest: 6607cb7aef1704e31f30670fd28aaca169fc078a2b9e9d29eed0ddbf147dcfec
+    home: http://github.com/nats-io/k8s
+    icon: https://nats.io/img/nats-icon-color.png
+    keywords:
+    - nats
+    - messaging
+    - cncf
+    maintainers:
+    - email: info@nats.io
+      name: The NATS Authors
+      url: https://github.com/nats-io
+    name: nats
+    urls:
+    - https://github.com/nats-io/k8s/releases/download/nats-2.14.10/nats-2.14.10.tgz
+    version: 2.14.10
+  - apiVersion: v2
     appVersion: 2.14.9
     created: "2026-12-21T19:28:46.224227215Z"
     description: A Helm chart for the NATS.io High Speed Cloud Native Distributed
@@ -5361,4 +5381,4 @@ entries:
     urls:
     - https://github.com/nats-io/k8s/releases/download/v0.9.2/surveyor-0.9.2.tgz
     version: 0.9.2
-generated: "2026-12-21T19:28:46.224754511Z"
+generated: "2026-12-21T19:29:38.746642634Z"
