@@ -1,3 +1,4 @@
+{{- if .Values.jetstream.enabled }}
 {{- include "jsc.fixImage" .Values.jetstream -}}
 ---
 apiVersion: apps/v1
@@ -178,3 +179,4 @@ spec:
           {{- if .Values.additionalVolumeMounts }}
           {{- toYaml .Values.additionalVolumeMounts | nindent 10 }}
           {{- end }}
+{{- end }}
