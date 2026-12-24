@@ -9,6 +9,7 @@ global:
   labels: {}
 
 jetstream:
+  # Set to false to install only the CRDs, without the controller, ServiceAccount or RBAC.
   enabled: true
   image:
     repository: natsio/jetstream-controller

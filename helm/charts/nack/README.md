@@ -125,6 +125,28 @@ delivered: 1 / consumer seq: 2 / stream seq: 2 / ack: false
 order 2
 ```
 
+### Installing CRDs separately
+
+To install only the NACK CRDs, disable the JetStream controller in a separate release.
+
+```sh
+helm install nack-crds nats/nack --set jetstream.enabled=false
+```
+
+This skips the controller Deployment, ServiceAccount and RBAC resources.
+Earlier chart versions ignored `jetstream.enabled`. If you already set it to
+`false`, remove that override before upgrading to keep your controller running.
+
+Helm installs missing CRDs and leaves existing CRDs unchanged.
+Follow the CRD upgrade instructions above when updating NACK.
+
+Once the CRDs are installed, each team can install a controller in its own namespace.
+
+```sh
+helm install nack nats/nack --namespace team-a --create-namespace --skip-crds \
+  --set namespaced=true --set jetstream.nats.url=nats://nats.default.svc.cluster.local:4222
+```
+
 ### Local Development
 
 ```sh

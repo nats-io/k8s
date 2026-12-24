@@ -1,3 +1,4 @@
+{{- if .Values.jetstream.enabled }}
 {{- $kind := ternary "Role" "ClusterRole" .Values.namespaced -}}
 {{- $kindSuffix := ternary "role" "cluster-role" .Values.namespaced -}}
 
@@ -39,3 +40,4 @@ roleRef:
   kind: {{ $kind }}
   name: {{ template "jsc.serviceAccountName" . }}-{{ $kindSuffix }}
   apiGroup: rbac.authorization.k8s.io
+{{- end }}
